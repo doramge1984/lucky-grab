@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rolling": {
+      "facewall": {
+        "$room": {
+          ".read": true,
+          "faces": {
+            ".write": true,
+            "$id": {
+              ".validate": "newData.hasChildren(['s', 'at'])"
+            }
+          },
+          "settings": {
+            ".write": true
+          }
+        }
+      }
+    },
+    "luckygrab": {
+      "$room": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
