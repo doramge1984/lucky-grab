@@ -152,6 +152,9 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#212326; color:var
 #loading small{ font:600 13px/1.5 var(--ko); color:var(--sub); max-width:36em; text-align:center }
 .gone{ opacity:0 }
 @media (prefers-reduced-motion: reduce){ .giftpop .rays, .cd b.pop, .card, .card.out, .rd-press, .rd-step{ animation:none } }
+#adminBtn{ position:fixed; right:16px; bottom:16px; z-index:50; display:inline-flex; align-items:center; gap:6px; font:700 13px/1 var(--ko); color:rgba(255,255,255,.85); background:rgba(14,15,19,.7); border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:9px 14px; text-decoration:none; opacity:.55; transition:opacity .2s; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px) }
+#adminBtn:hover{ opacity:1 }
+#adminBtn svg{ width:14px; height:14px }
 </style>
 <script type="importmap">
 { "imports": {
@@ -1387,5 +1390,7 @@ renderer.setAnimationLoop(() => {
   draw();
 });
 </script>
+<a id="adminBtn" href="admin.html" target="_blank" rel="noopener" aria-label="관리자 모드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>관리자</a>
+<script>(function(){var r=new URLSearchParams(location.search).get("room");if(r)document.getElementById("adminBtn").href="admin.html?room="+encodeURIComponent(r);})();</script>
 </body>
 </html>
