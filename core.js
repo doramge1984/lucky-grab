@@ -29,14 +29,13 @@ export const DEFAULT_CONFIG = {
   prizes: [{ name: '행운 선물', count: 3 }],  // 선물 등급 (위에서부터 1등, 2등…)
   claim: 'onsite',                         // 'onsite' = 진행자에게 화면 보여주기 · 'link' = 링크(카톡 오픈채팅 등)
   claimUrl: '',
-  once: true,                              // 한 폰에 한 번만
   playSec: 20,                             // 한 사람 조종 시간(초)
   seed: 0,
 };
 
 export const PLAYER_COLORS = [
-  { key: 'p1', name: '1P', ko: '민트', color: '#3EF0C8', deep: '#0A6B5A' },
-  { key: 'p2', name: '2P', ko: '핑크', color: '#FF5FA8', deep: '#7A1747' },
+  { key: 'p1', name: 'PLAYER 1', ko: '민트', color: '#1FC8A8', soft: '#D4F7EF', deep: '#0B7A66' },
+  { key: 'p2', name: 'PLAYER 2', ko: '핑크', color: '#FF6FA5', soft: '#FFE0EC', deep: '#B8346A' },
 ];
 export const TIER_COLORS = ['#FFC93C', '#C9D3E6', '#F0A46B', '#9EE6FF', '#C7A6FF'];
 
@@ -90,35 +89,48 @@ async function firebaseStore() {
     update: (p, v) => api.update(r(p), v),
     remove: (p) => api.remove(r(p)),
     onDisconnectRemove: (p) => api.onDisconnect(r(p)).remove(),
+    transaction: async (p, fn) => { const res = await api.runTransaction(r(p), fn); return { committed: res.committed, value: res.snapshot.val() }; },
     onConnected: (cb) => api.onValue(connRef, (s) => cb(!!s.val())),
     serverOffset: (cb) => api.onValue(api.ref(db, '.info/serverTimeOffset'), (s) => cb(s.val() || 0)),
   };
 }
 
 function localStore() {
+  // 같은 브라우저의 여러 탭이 변경 내용(경로·값)을 BroadcastChannel로 주고받아 각자 같은 데이터를 유지
   const KEY = 'lg-local-' + ROOM, ch = 'BroadcastChannel' in window ? new BroadcastChannel(KEY) : null;
   const subs = new Set();
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
-  let tree = read();
+  let tree = {}; try { tree = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   const at = (t, p) => { if (!p) return t; let o = t; for (const k of p.split('/')) { if (o == null || typeof o !== 'object') return null; o = o[k]; } return o ?? null; };
   const clone = (v) => v == null ? null : JSON.parse(JSON.stringify(v));
   const notify = () => { for (const s of subs) { const v = at(tree, s.p), j = JSON.stringify(v); if (j !== s.last) { s.last = j; s.cb(clone(v)); } } };
   const put = (p, v) => {
+    if (!p) { tree = clone(v) || {}; return; }
     const ks = p.split('/'); let o = tree;
     for (let i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null || typeof o[ks[i]] !== 'object') o[ks[i]] = {}; o = o[ks[i]]; }
     if (v == null) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = clone(v);
   };
-  const commit = () => { try { localStorage.setItem(KEY, JSON.stringify(tree)); } catch (e) {} if (ch) ch.postMessage(1); notify(); };
-  if (ch) ch.onmessage = () => { tree = read(); notify(); };
-  addEventListener('storage', (e) => { if (e.key === KEY) { tree = read(); notify(); } });
+  let saveT = 0;
+  const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(tree)); } catch (e) {} }, 50); };
+  const apply = (ops, broadcast) => { for (const [p, v] of ops) put(p, v); save(); if (broadcast && ch) ch.postMessage({ ops }); notify(); };
+  if (ch) {
+    ch.onmessage = (e) => {
+      const m = e.data || {};
+      if (m.ops) apply(m.ops, false);
+      else if (m.hello && Object.keys(tree).length) ch.postMessage({ full: tree });
+      else if (m.full && !synced) { synced = true; tree = m.full; notify(); }
+    };
+    ch.postMessage({ hello: 1 });
+  }
+  let synced = false;
   return {
     local: true,
     on: (p, cb) => { const s = { p, cb, last: undefined }; subs.add(s); setTimeout(() => { const v = at(tree, p); s.last = JSON.stringify(v); cb(clone(v)); }, 0); return () => subs.delete(s); },
     get: async (p) => clone(at(tree, p)),
-    set: async (p, v) => { put(p, v); commit(); },
-    update: async (p, v) => { for (const [k, x] of Object.entries(v)) put(p ? p + '/' + k : k, x); commit(); },
-    remove: async (p) => { put(p, null); commit(); },
+    set: async (p, v) => apply([[p, v]], true),
+    update: async (p, v) => apply(Object.entries(v).map(([k, x]) => [p ? p + '/' + k : k, x]), true),
+    remove: async (p) => apply([[p, null]], true),
     onDisconnectRemove: () => {},
+    transaction: async (p, fn) => { const cur = clone(at(tree, p)); const nv = fn(cur); if (nv === undefined) return { committed: false, value: cur }; apply([[p, nv]], true); return { committed: true, value: clone(nv) }; },
     onConnected: (cb) => setTimeout(() => cb(true), 0),
     serverOffset: (cb) => setTimeout(() => cb(0), 0),
   };
