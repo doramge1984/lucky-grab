@@ -4,79 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>럭키 그랩 · 관리자</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<title>LUCKY GRAB · 관리자</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
-/* 진행자 전용 — 선물 설정(참가자에게 비공개) · 남은 제비 · 당첨자 확인 코드 · 대기 줄 */
-:root{ --bg:#F3F8FF; --panel:#FFFFFF; --line:#E1E7F2; --ink:#1E2A4A; --sub:#5E6A88; --mint:#1FC8A8; --pink:#FF6FA5; --gold:#E59A00; --warn:#FFB547;
-  --ko:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif; --en:'Fredoka','Pretendard Variable',sans-serif; color-scheme:light }
+/* 진행자 전용 — 인원수·선물 개수(참가자에게 비공개), 남은 제비, 당첨자 확인 코드 */
+:root{
+  --bg:#111216; --panel:#1A1C22; --line:#2A2D36; --ink:#F2F3F6; --sub:#9EA2AD; --lime:#B8F400; --pink:#FF5FD8; --gold:#F2B01E; --warn:#FFB547;
+  --display:'Anton','Archivo',sans-serif; --latin:'Archivo','Noto Sans KR',sans-serif; --ko:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  color-scheme:dark;
+}
 *{ box-sizing:border-box }
 [hidden]{ display:none !important }
-body{ word-break:keep-all; margin:0; background:linear-gradient(180deg,#DDF1FF,#FFF6EC) fixed; color:var(--ink); font:500 15px/1.6 var(--ko); -webkit-font-smoothing:antialiased }
-.wrap{ max-width:820px; margin:0 auto; padding:28px 16px 60px; display:grid; gap:16px }
-header{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
-h1{ margin:0; font:900 26px/1.1 var(--ko) } h1 small{ display:block; font:800 11px/1 var(--en); letter-spacing:.24em; color:#3FA9FF; margin-bottom:6px }
-.room{ font:700 12px/1 var(--en); letter-spacing:.12em; color:var(--sub); padding:8px 12px; border:1px solid var(--line); border-radius:99px }
-section{ background:#fff; border:1px solid var(--line); box-shadow:0 8px 24px rgba(30,42,74,.06); border-radius:22px; padding:20px; display:grid; gap:14px }
-h2{ margin:0; font:900 18px/1.3 var(--ko); display:flex; align-items:baseline; gap:8px; flex-wrap:wrap }
-h2 small{ font:600 13px/1 var(--ko); color:var(--sub) }
-.stats{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px }
-.stat{ background:#F6F8FC; border:1px solid var(--line); border-radius:16px; padding:14px; display:grid; gap:6px }
-.stat span{ font:700 12px/1 var(--ko); color:var(--sub) }
-.stat b{ font:800 28px/1 var(--en); font-variant-numeric:tabular-nums } .stat b small{ font:700 13px/1 var(--ko); color:var(--sub); margin-left:4px }
-.stat.g b{ color:var(--gold) } .stat.p b{ color:var(--pink) }
-.bar{ height:8px; border-radius:99px; background:#F6F8FC; overflow:hidden } .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg, var(--mint), #3FA9FF); transition:width .4s }
-.tiers{ display:flex; flex-wrap:wrap; gap:8px }
-.tchip{ display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:99px; background:#F6F8FC; border:1px solid var(--line); font:700 14px/1 var(--ko) }
-.tchip i{ width:10px; height:10px; border-radius:50% }
-.note{ margin:0; font:500 13.5px/1.6 var(--ko); color:var(--sub) } .note b{ color:var(--ink) }
-label.lbl{ font:700 13px/1 var(--ko); color:var(--sub) }
-.row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center }
-.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px } @media (max-width:560px){ .grid2{ grid-template-columns:1fr } }
-.field{ display:grid; gap:7px }
-input[type=text], input[type=url]{ width:100%; font:700 16px/1.2 var(--ko); padding:13px 14px; border-radius:14px; border:1px solid var(--line); background:#F6F8FC; color:var(--ink); outline:none }
-input:focus{ border-color:var(--mint) }
-.step{ display:grid; grid-template-columns:44px 1fr 44px; align-items:center; background:#F6F8FC; border:1px solid var(--line); border-radius:14px; overflow:hidden; min-width:150px }
-.step button{ height:48px; border:0; background:transparent; color:var(--ink); font:700 20px/1 var(--en); cursor:pointer } .step button:hover{ background:#EDF2FA }
-.step input{ width:100%; min-width:0; border:0; background:transparent; color:var(--ink); text-align:center; font:800 22px/1 var(--en); padding:8px 0; -moz-appearance:textfield; outline:none }
+body{ margin:0; background:var(--bg); color:var(--ink); font:500 15px/1.6 var(--ko) }
+.wrap{ max-width:720px; margin:0 auto; padding-inline:16px; padding-block:28px 60px; display:grid; gap:18px }
+header{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap }
+h1{ margin:0; font:400 34px/1 var(--display); letter-spacing:.03em }
+h1 span{ color:var(--lime) }
+.room{ font:700 13px/1 var(--latin); letter-spacing:.12em; color:var(--sub) }
+section{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px 18px 20px; display:grid; gap:14px }
+h2{ margin:0; font:900 17px/1.3 var(--ko) }
+h2 small{ font:500 13px/1 var(--ko); color:var(--sub); margin-left:6px }
+.fields{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px }
+@media (max-width:480px){ .fields{ grid-template-columns:1fr } }
+.field{ display:grid; gap:6px }
+.field label{ font:700 13px/1 var(--ko); color:var(--sub) }
+.step{ display:grid; grid-template-columns:40px 1fr 40px; align-items:center; background:#0D0E12; border:1px solid var(--line); border-radius:12px; overflow:hidden }
+.step button{ height:46px; border:0; background:transparent; color:var(--ink); font:700 20px/1 var(--latin); cursor:pointer }
+.step button:hover{ background:rgba(255,255,255,.06) }
+.step input{ width:100%; min-width:0; border:0; background:transparent; color:var(--ink); text-align:center; font:400 26px/1 var(--display); padding:8px 0; -moz-appearance:textfield }
 .step input::-webkit-inner-spin-button{ -webkit-appearance:none }
-.prize-row{ display:grid; grid-template-columns:auto 1fr 150px auto; gap:8px; align-items:center }
-@media (max-width:560px){ .prize-row{ grid-template-columns:auto 1fr; } .prize-row .step{ grid-column:2 } .prize-row .x{ grid-column:2; justify-self:end } }
-.rank{ font:800 12px/1 var(--en); padding:8px 10px; border-radius:99px; color:#140F06; white-space:nowrap }
-.x{ border:1px solid var(--line); background:transparent; color:var(--sub); border-radius:12px; height:44px; width:44px; cursor:pointer; font-size:16px }
-.btn{ font:800 15px/1 var(--ko); border-radius:14px; padding:14px 18px; border:1px solid var(--line); cursor:pointer; background:#F6F8FC; color:var(--ink); text-decoration:none }
-.btn.main{ background:var(--mint); color:#fff; border-color:transparent }
-.btn.danger{ background:var(--warn); color:#1C1100; border-color:transparent }
-.seg{ display:inline-flex; background:#F6F8FC; border:1px solid var(--line); border-radius:14px; padding:4px; gap:4px }
-.seg button{ border:0; background:transparent; color:var(--sub); font:800 14px/1 var(--ko); padding:11px 14px; border-radius:10px; cursor:pointer }
-.seg button.on{ background:#E3F6F1; color:#0B7A66 }
-.toggle{ display:flex; align-items:center; gap:10px; cursor:pointer; font:700 14px/1.3 var(--ko) }
-.toggle input{ width:22px; height:22px; accent-color:var(--mint) }
-.confirm{ display:grid; gap:10px; background:rgba(255,181,71,.08); border:1px solid rgba(255,181,71,.45); border-radius:14px; padding:14px }
-.table-wrap{ overflow-x:auto }
+.note{ margin:0; font:500 13px/1.6 var(--ko); color:var(--sub) }
+.note b{ color:var(--ink) }
+.btn{ font:700 15px/1 var(--ko); border-radius:12px; padding:14px 18px; border:0; cursor:pointer }
+.btn.main{ background:var(--lime); color:#101114 }
+.btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--line) }
+.btn.danger{ background:var(--warn); color:#101114 }
+.row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.confirm{ display:grid; gap:10px; background:rgba(255,181,71,.08); border:1px solid rgba(255,181,71,.4); border-radius:12px; padding:14px }
+.stats{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px }
+.stat{ background:#0D0E12; border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; gap:4px }
+.stat span{ font:700 12px/1 var(--ko); color:var(--sub) }
+.stat b{ font:400 30px/1 var(--display); font-variant-numeric:tabular-nums; letter-spacing:.02em }
+.stat b small{ font:700 13px/1 var(--ko); color:var(--sub); margin-left:4px }
+.stat.g b{ color:var(--gold) } .stat.p b{ color:var(--pink) }
+.bar{ height:8px; border-radius:99px; background:#0D0E12; overflow:hidden; border:1px solid var(--line) }
+.bar i{ display:block; height:100%; width:0; background:var(--lime); transition:width .4s }
 table{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
-th, td{ text-align:left; padding:11px 8px; border-bottom:1px solid var(--line); font-size:14px; white-space:nowrap }
+th, td{ text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); font-size:14px; white-space:nowrap }
 th{ font:700 12px/1 var(--ko); color:var(--sub) }
-td.code{ font:800 17px/1 var(--en); letter-spacing:.16em; color:var(--gold) }
-.sent{ font:800 12px/1 var(--ko); padding:8px 11px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--sub); cursor:pointer }
-.sent.on{ background:var(--mint); color:#fff; border-color:transparent }
-.empty{ color:var(--sub); font-size:14px; padding:4px 0; margin:0 }
-.links{ display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center } @media (max-width:560px){ .links{ grid-template-columns:1fr } }
-.links img{ width:140px; background:#fff; border:1px solid var(--line); padding:8px; border-radius:14px; image-rendering:pixelated }
-.links a{ color:var(--mint); font-weight:700; word-break:break-all }
-.q{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:12px; background:#F6F8FC; border:1px solid var(--line) }
-.qlist{ display:grid; gap:6px }
-.toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:#fff; font:800 14px/1 var(--ko); padding:13px 18px; border-radius:99px; box-shadow:0 10px 30px rgba(0,0,0,.4); transition:opacity .3s }
+td.code{ font:400 18px/1 var(--display); letter-spacing:.18em }
+.rank{ display:inline-block; font:700 12px/1 var(--ko); padding:5px 8px; border-radius:99px; color:#101114 }
+.rank.r1{ background:var(--gold) } .rank.r2{ background:var(--pink) }
+.sent{ font:700 12px/1 var(--ko); padding:7px 10px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--sub); cursor:pointer }
+.sent.on{ background:var(--lime); color:#101114; border-color:transparent }
+.table-wrap{ overflow-x:auto }
+.empty{ color:var(--sub); font-size:14px; padding:6px 0 }
+.links a{ color:var(--lime); font-weight:700; word-break:break-all }
 #gate{ min-height:100dvh; display:grid; place-content:center; justify-items:center; gap:14px; padding:24px; text-align:center }
-#gate input{ font:800 30px/1 var(--en); letter-spacing:.3em; text-align:center; width:210px; padding:14px; border-radius:16px; border:1px solid var(--line); background:#F6F8FC; color:var(--ink); outline:none }
-.credit{ text-align:center; color:rgba(30,42,74,.4); font:600 11px/1 var(--en) }
+#gate input{ font:400 30px/1 var(--display); letter-spacing:.3em; text-align:center; width:200px; padding:12px; border-radius:12px; border:1px solid var(--line); background:#0D0E12; color:var(--ink) }
+button:focus-visible, input:focus-visible, a:focus-visible{ outline:2px solid var(--lime); outline-offset:2px }
 </style>
 </head>
 <body>
 
 <form id="gate">
-  <h1><small>LUCKY GRAB · HOST</small>진행자 페이지</h1>
+  <h1>LUCKY <span>GRAB</span></h1>
   <p class="note">진행자 비밀번호를 넣어 주세요</p>
   <input id="pw" type="password" inputmode="numeric" autocomplete="off" aria-label="비밀번호">
   <button class="btn main" type="submit">들어가기</button>
@@ -84,174 +76,124 @@ td.code{ font:800 17px/1 var(--en); letter-spacing:.16em; color:var(--gold) }
 </form>
 
 <div class="wrap" id="app" hidden>
-  <header><h1><small>LUCKY GRAB · HOST</small>진행자 페이지</h1><span class="room" id="roomName"></span></header>
+  <header>
+    <h1>LUCKY <span>GRAB</span> · 관리자</h1>
+    <span class="room" id="roomName"></span>
+  </header>
 
-  <section>
-    <h2>지금 제비 상자 <small>참가자에게는 안 보여요</small></h2>
+  <section aria-labelledby="h-now">
+    <h2 id="h-now">지금 제비 상자 <small>참가자에게는 안 보여요</small></h2>
     <div class="stats">
-      <div class="stat"><span>참여한 사람</span><b id="sDrawn">0<small>/ 30</small></b></div>
-      <div class="stat g"><span>남은 선물</span><b id="sLeft">0<small>개</small></b></div>
-      <div class="stat p"><span>당첨된 사람</span><b id="sWon">0<small>명</small></b></div>
+      <div class="stat"><span>뽑은 사람</span><b id="sDrawn">0<small>/ 30명</small></b></div>
+      <div class="stat g"><span>남은 선물</span><b id="sLeft1">0<small>개</small></b></div>
+      <div class="stat p"><span>당첨 나옴</span><b id="sWon">0<small>명</small></b></div>
     </div>
-    <div class="bar"><i id="sBar"></i></div>
-    <div class="tiers" id="tiers"></div>
+    <div class="bar" aria-hidden="true"><i id="sBar"></i></div>
     <p class="note" id="sNote">큰 화면이 켜지면 여기에 바로 나타나요.</p>
   </section>
 
-  <section>
-    <h2>선물 설정 <small>저장하면 제비를 새로 섞어요</small></h2>
-    <div class="field"><label class="lbl" for="fPeople">예상 인원 (= 제비 수)</label><div class="step" style="max-width:220px"><button type="button" data-step="fPeople" data-d="-1" aria-label="줄이기">−</button><input id="fPeople" type="number" min="1" max="999" value="30"><button type="button" data-step="fPeople" data-d="1" aria-label="늘리기">+</button></div></div>
-    <div class="field"><span class="lbl">선물 (위에서부터 1등, 2등…)</span><div id="prizeList" style="display:grid;gap:8px"></div>
-      <div class="row"><button class="btn" type="button" id="addPrize">+ 선물 등급 추가</button></div></div>
+  <section aria-labelledby="h-set">
+    <h2 id="h-set">선물 설정</h2>
+    <div class="fields">
+      <div class="field"><label for="fPeople">예상 인원</label><div class="step"><button type="button" data-t="fPeople" data-d="-1" aria-label="인원 줄이기">−</button><input id="fPeople" type="number" min="1" max="999" value="30"><button type="button" data-t="fPeople" data-d="1" aria-label="인원 늘리기">+</button></div></div>
+      <div class="field"><label for="fGift">당첨 선물 개수</label><div class="step"><button type="button" data-t="fGift" data-d="-1" aria-label="선물 줄이기">−</button><input id="fGift" type="number" min="0" max="99" value="3"><button type="button" data-t="fGift" data-d="1" aria-label="선물 늘리기">+</button></div></div>
+    </div>
     <p class="note" id="setNote"></p>
     <div class="row"><button class="btn main" type="button" id="saveBtn">저장하고 새로 섞기</button></div>
     <div class="confirm" id="confirmBox" hidden>
-      <p class="note"><b>지금까지 뽑은 제비가 모두 초기화되고 새로 섞여요.</b> 행사 도중이라면 남은 선물 수가 바뀔 수 있어요. (당첨자 목록은 그대로 남아요)</p>
-      <div class="row"><button class="btn danger" type="button" id="confirmYes">네, 새로 섞기</button><button class="btn" type="button" id="confirmNo">그만두기</button></div>
+      <p class="note"><b>지금까지 뽑은 제비가 모두 초기화되고 새로 섞여요.</b> 행사 도중이라면 남은 선물 수가 바뀔 수 있어요.</p>
+      <div class="row"><button class="btn danger" type="button" id="confirmYes">네, 새로 섞기</button><button class="btn ghost" type="button" id="confirmNo">그만두기</button></div>
     </div>
   </section>
 
-  <section>
-    <h2>게임 설정 <small>바로 적용돼요</small></h2>
-    <div class="grid2">
-      <div class="field"><label class="lbl" for="fTitle">큰 화면 제목 (한글)</label><input type="text" id="fTitle" maxlength="14"></div>
-      <div class="field"><label class="lbl" for="fTitleEn">작은 영어 제목</label><input type="text" id="fTitleEn" maxlength="22"></div>
+  <section aria-labelledby="h-win">
+    <h2 id="h-win">당첨자 <small>폰 화면의 확인 코드와 맞춰 보세요</small></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>시간</th><th>이름</th><th>확인 코드</th><th>선물</th></tr></thead>
+        <tbody id="winBody"></tbody>
+      </table>
     </div>
-    <div class="field"><span class="lbl">한 사람 조종 시간</span><div class="seg" id="segSec"><button type="button" data-v="15">15초</button><button type="button" data-v="20">20초</button><button type="button" data-v="30">30초</button></div></div>
-    <div class="field"><span class="lbl">당첨 선물 받는 방법</span>
-      <div class="seg" id="segClaim"><button type="button" data-v="onsite">현장에서 화면 보여주기</button><button type="button" data-v="link">링크로 받기 (카톡 등)</button></div>
-      <input type="url" id="fUrl" placeholder="https://open.kakao.com/o/..." hidden></div>
-    <div class="row"><button class="btn main" type="button" id="saveGame">게임 설정 저장</button></div>
-  </section>
-
-  <section>
-    <h2>당첨자 <small>참가자 폰의 확인 코드와 맞춰 보세요</small></h2>
-    <div class="table-wrap"><table><thead><tr><th>시간</th><th>이름</th><th>선물</th><th>확인 코드</th><th>전달</th></tr></thead><tbody id="winBody"></tbody></table></div>
     <p class="empty" id="winEmpty">아직 당첨자가 없어요.</p>
-    <div class="row"><button class="btn" type="button" id="csvBtn">당첨자 목록 내려받기 (CSV)</button></div>
   </section>
 
-
-  <section>
-    <h2>주소</h2>
-    <div class="links"><img id="qr" alt="참가자 QR"><p class="note">큰 화면 (1인 세로): <a id="lSolo" target="_blank" rel="noopener"></a><br>큰 화면 (2인 가로): <a id="lDuo" target="_blank" rel="noopener"></a><br>참가자 폰: <a id="lPlay" target="_blank" rel="noopener"></a></p></div>
+  <section aria-labelledby="h-link">
+    <h2 id="h-link">주소</h2>
+    <p class="note links">큰 화면: <a id="lScreen" target="_blank" rel="noopener"></a><br>참가자 폰: <a id="lPlay" target="_blank" rel="noopener"></a></p>
   </section>
-  <div class="credit" id="credit"></div>
 </div>
-<div class="toast" id="toast" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="module">
-import { connect, ROOM, PASSWORD, CREDIT, DEFAULT_CONFIG, TIER_COLORS, pageUrl, esc, $ } from './core.js';
+const FB = {apiKey:"AIzaSyBgctclLch_KomPSZAO_O5uV3lwhRqE5uM",authDomain:"face-tree.firebaseapp.com",databaseURL:"https://face-tree-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"face-tree",storageBucket:"face-tree.firebasestorage.app",messagingSenderId:"595846227889",appId:"1:595846227889:web:d1d0de3e0dbff731dd3f90"};
+const ROOM = ((new URLSearchParams(location.search).get('room') || 'main').replace(/[^a-z0-9_-]/gi, '').slice(0, 24)) || 'main';
+const ROOT = 'luckygrab/' + ROOM;
+const PASSWORD = '1111';
+const $ = (id) => document.getElementById(id);
+
+// 비밀번호 (편지쓰기 관리자와 같음)
 let ok = false; try { ok = sessionStorage.getItem('lg-admin') === '1'; } catch (e) {}
-$('gate').addEventListener('submit', (e) => { e.preventDefault(); if ($('pw').value === PASSWORD) { try { sessionStorage.setItem('lg-admin', '1'); } catch (er) {} start(); } else $('gateMsg').textContent = '비밀번호가 달라요'; });
+$('gate').addEventListener('submit', (e) => { e.preventDefault(); if ($('pw').value === PASSWORD) { try { sessionStorage.setItem('lg-admin', '1'); } catch (err) {} start(); } else { $('gateMsg').textContent = '비밀번호가 달라요'; } });
 if (ok) start(); else $('pw').focus();
-const toast = (t) => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); };
-const RANK = (i) => (i + 1) + '등';
 
 async function start() {
   $('gate').hidden = true; $('app').hidden = false;
-  $('roomName').textContent = 'ROOM · ' + ROOM; $('credit').textContent = CREDIT;
-  const solo = pageUrl('index.html') + '#solo', duo = pageUrl('index.html') + '#duo', play = pageUrl('play.html');
-  $('lSolo').href = $('lSolo').textContent = solo; $('lDuo').href = $('lDuo').textContent = duo; $('lPlay').href = $('lPlay').textContent = play;
-  try { const q = qrcode(0, 'M'); q.addData(play); q.make(); $('qr').src = q.createDataURL(6, 0); } catch (e) {}
+  $('roomName').textContent = 'ROOM · ' + ROOM;
+  const base = location.href.split('#')[0].split('?')[0].replace(/admin\.html$/, '');
+  const q = ROOM === 'main' ? '' : '?room=' + ROOM;
+  $('lScreen').href = $('lScreen').textContent = base + q;
+  $('lPlay').href = $('lPlay').textContent = base + 'play.html' + q;
 
-  const db = await connect();
-  let cfg = { ...DEFAULT_CONFIG, ...((await db.get('config')) || {}) };
-  if (!Array.isArray(cfg.prizes)) cfg.prizes = Object.values(cfg.prizes || {});
-  let prizes = cfg.prizes.map((p) => ({ ...p }));
+  const [app, api] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js')]);
+  const db = api.getDatabase(app.initializeApp(FB));
+  const r = (p) => api.ref(db, ROOT + '/' + p);
 
-  /* ---------- 선물 설정 ---------- */
-  $('fPeople').value = cfg.people;
-  function renderPrizes() {
-    const box = $('prizeList'); box.innerHTML = '';
-    prizes.forEach((p, i) => {
-      const row = document.createElement('div'); row.className = 'prize-row';
-      row.innerHTML = `<span class="rank" style="background:${TIER_COLORS[i] || '#ccc'}">${RANK(i)}</span><input type="text" maxlength="20" placeholder="선물 이름"><div class="step"><button type="button" data-d="-1" aria-label="줄이기">−</button><input type="number" min="0" max="99"><button type="button" data-d="1" aria-label="늘리기">+</button></div><button type="button" class="x" aria-label="삭제">✕</button>`;
-      const [nm, cnt] = row.querySelectorAll('input');
-      nm.value = p.name; cnt.value = p.count;
-      nm.oninput = () => { p.name = nm.value; };
-      cnt.oninput = () => { p.count = Math.max(0, +cnt.value | 0); setNote(); };
-      row.querySelectorAll('.step button').forEach((b) => b.onclick = () => { p.count = Math.max(0, Math.min(99, (p.count | 0) + (+b.dataset.d))); cnt.value = p.count; setNote(); });
-      row.querySelector('.x').onclick = () => { if (prizes.length <= 1) { toast('선물은 한 가지 이상 있어야 해요'); return; } prizes.splice(i, 1); renderPrizes(); };
-      box.appendChild(row);
-    });
-    $('addPrize').hidden = prizes.length >= 5; setNote();
-  }
-  $('addPrize').onclick = () => { prizes.push({ name: '', count: 1 }); renderPrizes(); };
-  document.querySelectorAll('[data-step]').forEach((b) => b.onclick = () => { const el = $(b.dataset.step); el.value = Math.max(+el.min, Math.min(+el.max, (+el.value || 0) + (+b.dataset.d))); setNote(); });
-  $('fPeople').oninput = setNote;
-  function setNote() {
-    const n = +$('fPeople').value || 0, g = prizes.reduce((s, p) => s + (p.count | 0), 0);
-    $('setNote').innerHTML = g > n ? '<b>선물이 인원보다 많아요.</b> 인원을 늘리거나 선물을 줄여 주세요.' : `<b>${n}명</b> 중 <b>${g}명</b>이 무작위 순서로 당첨돼요. 한 사람이 할 때마다 제비를 한 장씩 뽑아요. 공은 누구나 무조건 잡아요.`;
-  }
-  renderPrizes();
+  // 현재 설정을 칸에 채움
+  const c = (await api.get(r('config'))).val();
+  if (c) { $('fPeople').value = c.people; $('fGift').value = c.gifts ?? ((c.first | 0) + (c.second | 0)); }
+  const setNote = () => {
+    const n = +$('fPeople').value || 0, g = +$('fGift').value || 0;
+    $('setNote').innerHTML = g > n ? '<b>선물이 인원보다 많아요.</b> 인원을 늘리거나 선물을 줄여 주세요.' : `<b>${n}명</b> 안에서 선물 <b>${g}개</b>가 무작위 순서로 모두 나가요. 한 사람이 할 때마다 제비를 한 장씩 뽑아요.`;
+  };
+  document.querySelectorAll('.step button').forEach((b) => b.addEventListener('click', () => {
+    const el = $(b.dataset.t); el.value = Math.max(+el.min, Math.min(+el.max, (+el.value || 0) + (+b.dataset.d))); setNote();
+  }));
+  ['fPeople', 'fGift'].forEach((id) => $(id).addEventListener('input', setNote)); setNote();
+
   $('saveBtn').onclick = () => { $('confirmBox').hidden = false; };
   $('confirmNo').onclick = () => { $('confirmBox').hidden = true; };
   $('confirmYes').onclick = async () => {
-    const clean = prizes.map((p, i) => ({ name: (p.name || '').trim() || RANK(i) + ' 선물', count: Math.max(0, p.count | 0) }));
-    const g = clean.reduce((s, p) => s + p.count, 0), people = Math.max(+$('fPeople').value | 0, g, 1);
-    await db.update('config', { people, prizes: clean, seed: Date.now() });
-    prizes = clean.map((p) => ({ ...p })); $('fPeople').value = people; renderPrizes();
-    $('confirmBox').hidden = true; toast('저장했어요. 제비를 새로 섞었어요.');
+    const people = Math.max(1, +$('fPeople').value | 0), gifts = Math.max(0, +$('fGift').value | 0);
+    await api.set(r('config'), { people: Math.max(people, gifts), gifts, seed: Date.now() });
+    $('confirmBox').hidden = true; $('sNote').textContent = '저장했어요. 큰 화면이 새로 섞은 제비를 씁니다.';
   };
 
-  /* ---------- 게임 설정 ---------- */
-  $('fTitle').value = cfg.title; $('fTitleEn').value = cfg.titleEn; $('fUrl').value = cfg.claimUrl || '';
-  let sec = cfg.playSec, claim = cfg.claim;
-  const segs = () => {
-    document.querySelectorAll('#segSec button').forEach((b) => b.classList.toggle('on', +b.dataset.v === sec));
-    document.querySelectorAll('#segClaim button').forEach((b) => b.classList.toggle('on', b.dataset.v === claim));
-    $('fUrl').hidden = claim !== 'link';
-  };
-  document.querySelectorAll('#segSec button').forEach((b) => b.onclick = () => { sec = +b.dataset.v; segs(); });
-  document.querySelectorAll('#segClaim button').forEach((b) => b.onclick = () => { claim = b.dataset.v; segs(); });
-  segs();
-  $('saveGame').onclick = async () => {
-    const url = $('fUrl').value.trim();
-    if (claim === 'link' && !/^https?:\/\//.test(url)) { toast('링크 주소를 https:// 로 시작하게 넣어 주세요'); return; }
-    await db.update('config', { title: $('fTitle').value.trim() || DEFAULT_CONFIG.title, titleEn: $('fTitleEn').value.trim() || DEFAULT_CONFIG.titleEn, playSec: sec, claim, claimUrl: url });
-    toast('게임 설정을 저장했어요');
-  };
-  db.on('config', (v) => { cfg = { ...DEFAULT_CONFIG, ...(v || {}) }; if (!Array.isArray(cfg.prizes)) cfg.prizes = Object.values(cfg.prizes || {}); });
-
-  /* ---------- 남은 제비 ---------- */
-  db.on('lottery', (v) => {
-    if (!v || !v.deck) { $('sNote').textContent = '큰 화면을 한 번 켜 주세요. 켜지면 제비가 준비돼요.'; return; }
-    const total = v.deck.length, drawn = v.drawn | 0, rest = v.deck.slice(drawn), done = v.deck.slice(0, drawn);
-    $('sDrawn').innerHTML = `${drawn}<small>/ ${total}</small>`;
-    $('sLeft').innerHTML = `${(rest.match(/[1-9]/g) || []).length}<small>개</small>`;
-    $('sWon').innerHTML = `${(done.match(/[1-9]/g) || []).length}<small>명</small>`;
-    $('sBar').style.width = Math.min(100, drawn / Math.max(1, total) * 100) + '%';
-    const tiers = $('tiers'); tiers.innerHTML = '';
-    (cfg.prizes || []).forEach((p, i) => {
-      const left = rest.split(String(i + 1)).length - 1, all = v.deck.split(String(i + 1)).length - 1;
-      const c = document.createElement('span'); c.className = 'tchip'; c.innerHTML = `<i style="background:${TIER_COLORS[i]}"></i>${RANK(i)} ${esc(p.name)} · 남은 ${left} / ${all}`; tiers.appendChild(c);
-    });
-    $('sNote').textContent = drawn >= total ? '제비를 다 뽑았어요. 이제부터는 모두 ‘다음 기회에’가 나와요. 더 하려면 새로 섞어 주세요.' : '한 사람이 할 때마다 제비를 한 장씩 뽑아요.';
+  // 남은 제비 (큰 화면이 기록)
+  api.onValue(r('lottery'), (s) => {
+    const v = s.val(); if (!v || !v.deck) { $('sNote').textContent = '큰 화면을 한 번 켜 주세요. 켜지면 제비가 준비돼요.'; return; }
+    const rest = v.deck.slice(v.drawn), total = v.deck.length;
+    $('sDrawn').innerHTML = `${v.drawn}<small>/ ${total}명</small>`;
+    $('sLeft1').innerHTML = `${(rest.match(/[12]/g) || []).length}<small>개</small>`;
+    $('sWon').innerHTML = `${(v.deck.slice(0, v.drawn).match(/[12]/g) || []).length}<small>명</small>`;
+    $('sBar').style.width = Math.min(100, v.drawn / Math.max(1, total) * 100) + '%';
+    $('sNote').textContent = v.drawn >= total ? '제비를 다 뽑았어요. 이제부터는 모두 NICE!가 나와요. 더 하려면 새로 섞어 주세요.' : '한 사람이 할 때마다 제비를 한 장씩 뽑아요. 공은 누구나 무조건 잡아요.';
   });
 
-  /* ---------- 당첨자 ---------- */
-  let winners = [];
-  db.on('winners', (v) => {
-    winners = Object.entries(v || {}).sort((a, b) => b[1].at - a[1].at);
-    const body = $('winBody'); body.innerHTML = ''; $('winEmpty').hidden = winners.length > 0;
-    for (const [id, w] of winners) {
+  // 당첨자 목록
+  api.onValue(r('winners'), (s) => {
+    const v = s.val() || {}, rows = Object.entries(v).sort((a, b) => b[1].at - a[1].at), body = $('winBody');
+    body.innerHTML = ''; $('winEmpty').hidden = rows.length > 0;
+    for (const [id, w] of rows) {
       const tr = document.createElement('tr');
-      tr.innerHTML = '<td></td><td></td><td></td><td class="code"></td><td><button type="button" class="sent"></button></td>';
-      tr.children[0].textContent = new Date(w.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
-      tr.children[1].textContent = w.name; tr.children[2].textContent = (w.tier ? RANK(w.tier - 1) + ' · ' : '') + (w.prize || ''); tr.children[3].textContent = w.code;
-      const b = tr.querySelector('.sent'); b.textContent = w.sent ? '전달 ✓' : '아직'; b.classList.toggle('on', !!w.sent);
-      b.onclick = () => db.update('winners/' + id, { sent: !w.sent });
+      const t = new Date(w.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+      tr.innerHTML = `<td></td><td></td><td class="code"></td><td><button type="button" class="sent"></button></td>`;
+      tr.children[0].textContent = t; tr.children[1].textContent = w.name; tr.children[2].textContent = w.code;
+      const b = tr.querySelector('.sent'); b.textContent = w.sent ? '보냄 ✓' : '안 보냄'; b.classList.toggle('on', !!w.sent);
+      b.onclick = () => api.update(r('winners/' + id), { sent: !w.sent });
       body.appendChild(tr);
     }
   });
-  $('csvBtn').onclick = () => {
-    const rows = [['시간', '이름', '등수', '선물', '확인 코드', '전달']].concat(winners.map(([, w]) => [new Date(w.at).toLocaleString('ko-KR'), w.name, w.tier ? RANK(w.tier - 1) : '', w.prize || '', w.code, w.sent ? 'O' : '']));
-    const csv = '﻿' + rows.map((r) => r.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'lucky-grab-winners-' + ROOM + '.csv'; a.click();
-  };
-
 }
 </script>
 </body>
